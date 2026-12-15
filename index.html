@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giải Tứ Hùng C99 | Đồng Bóng FC</title>
+<meta name="description" content="Table · Fixtures · Statistics">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--ink:#26082f;--night:#38003c;--lime:#00f28a;--magenta:#e8005a;--sky:#12d3f0;--sun:#ffd23f;--paper:#f6f2f8;--line:#e6deeb;--muted:#6d5f76}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:20px 14px 40px;display:flex;flex-direction:column;gap:18px}
+main>*{min-width:0}
+.display{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.hero{background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.hero .top{background:var(--night);color:#fff;padding:22px 22px 18px}
+.pill{display:inline-block;background:var(--lime);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.pill.finished{background:#fff}.pill.draft{background:var(--sun)}
+h1{margin:12px 0 0;font-size:clamp(30px,6vw,46px);line-height:1}
+.stripe{height:4px;background:linear-gradient(90deg,var(--lime),var(--sky),var(--magenta))}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:16px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:24px}
+h2::before{content:"";width:6px;height:22px;border-radius:9px;background:var(--lime)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px}
+th{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{text-align:center;padding:9px 4px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th.team,td.team{text-align:left}
+td.team{font-weight:700}
+.team-cell{display:flex;align-items:center;gap:10px}
+.rank{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border-radius:7px;font-weight:700;color:var(--muted)}
+.rank.top{background:var(--lime);color:var(--ink);border:2px solid var(--ink)}
+.pts{display:inline-flex;min-width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:var(--night);color:#fff;font-weight:700}
+.note{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.logo{border-radius:6px;object-fit:contain;flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:-.02em;overflow:hidden}
+.round h3{margin:14px 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.round:first-child h3{margin-top:0}
+.round ul,.board ol{list-style:none;margin:0;padding:0}
+.fixture{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 64px;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.round li:last-child{border-bottom:0}
+.side{display:flex;align-items:center;gap:8px;min-width:0;font-weight:600}
+.side.home{justify-content:flex-end;text-align:right}
+.side .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side.win{font-weight:800}
+.score{font:800 24px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;background:var(--night);color:#fff;border-radius:8px;padding:5px 10px;min-width:70px;text-align:center}
+.score i{font-style:normal;opacity:.6;margin:0 4px}
+.vs{color:var(--muted);font-weight:700;min-width:70px;text-align:center}
+.tag{font-size:11px;font-weight:700;color:var(--muted);text-align:right;text-transform:uppercase}
+.tag.live{color:var(--magenta)}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.board h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.board li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.board li:last-child{border-bottom:0}
+.board .name{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board small{margin-left:6px;color:var(--muted);font-weight:400}
+.board b{font:800 20px/1 "Barlow Condensed",sans-serif}
+.cards{display:flex;gap:4px}
+.card.yellow,.card.red{display:inline-flex;width:18px;height:24px;border-radius:3px;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:0;box-shadow:none;padding:0}
+.card.yellow{background:var(--sun)}.card.red{background:var(--magenta);color:#fff}
+.empty-note{color:var(--muted);font-size:14px;margin:0}
+footer{text-align:center;font-size:12px;color:var(--muted)}
+@media (max-width:560px){
+  .fixture{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
+  h1{overflow-wrap:anywhere}
+  .fixture .tag{grid-column:1/-1;text-align:center}
+  .fixture .tag.empty{display:none}
+  .side .logo{width:22px!important;height:22px!important}
+  .score,.vs{min-width:56px}
+  table{min-width:0}
+  th.wide,td.wide{display:none}
+  th,td{padding-left:2px;padding-right:2px}
+  .team-cell span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34vw}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="top">
+      <span class="pill active">In progress</span>
+      <h1 class="display">Giải Tứ Hùng C99 | Đồng Bóng FC</h1>
+    </div>
+    <div class="stripe"></div>
+    <div class="chips"><span class="chip">Single round robin</span><span class="chip">5-a-side</span><span class="chip">Win 3 · Draw 1 · Loss 0</span><span class="chip">3 rounds</span></div>
+  </header>
+
+  <section class="card">
+    <h2 class="display">Table</h2>
+    <div class="scroll"><table><thead><tr><th title="Rank">#</th><th title="Team" class="team">Team</th><th title="Played">P</th><th title="Won">W</th><th title="Drawn">D</th><th title="Lost">L</th><th title="Goals for" class="wide">GF</th><th title="Goals against" class="wide">GA</th><th title="Goal difference">GD</th><th title="Points">Pts</th></tr></thead><tbody><tr>
+        <td><span class="rank top">1</span></td>
+        <td class="team"><span class="team-cell"><img class="logo" src="assets/logos/cmxlp83x80000e8kl1dmrk2mp-205d7f2d0a63.jpg" alt="" style="width:28px;height:28px" loading="lazy"><span>Dây Chằng FC</span></span></td>
+        <td>1</td><td>0</td><td>1</td><td>0</td>
+        <td class="wide">2</td><td class="wide">2</td><td>0</td>
+        <td><span class="pts">1</span></td>
+      </tr><tr>
+        <td><span class="rank">2</span></td>
+        <td class="team"><span class="team-cell"><img class="logo" src="assets/logos/cmxlp83zy0001e8kl74ma69lb-4d112f90994b.jpg" alt="" style="width:28px;height:28px" loading="lazy"><span>HKT FC</span></span></td>
+        <td>1</td><td>0</td><td>1</td><td>0</td>
+        <td class="wide">2</td><td class="wide">2</td><td>0</td>
+        <td><span class="pts">1</span></td>
+      </tr><tr>
+        <td><span class="rank">3</span></td>
+        <td class="team"><span class="team-cell"><img class="logo" src="assets/logos/cmxlpbgjd000ge8klmom1qchu-1c9ee5ffcbfe.jpg" alt="" style="width:28px;height:28px" loading="lazy"><span>High Ego FC</span></span></td>
+        <td>0</td><td>0</td><td>0</td><td>0</td>
+        <td class="wide">0</td><td class="wide">0</td><td>0</td>
+        <td><span class="pts">0</span></td>
+      </tr><tr>
+        <td><span class="rank">4</span></td>
+        <td class="team"><span class="team-cell"><img class="logo" src="assets/logos/cmxlpbgkx000ie8klednymg97-2d6debfe0599.jpg" alt="" style="width:28px;height:28px" loading="lazy"><span>Index 0 FC</span></span></td>
+        <td>0</td><td>0</td><td>0</td><td>0</td>
+        <td class="wide">0</td><td class="wide">0</td><td>0</td>
+        <td><span class="pts">0</span></td>
+      </tr></tbody></table></div>
+    <p class="note">Only finished round-robin matches count (not finals or play-offs). Ranked by points, goal difference, then goals scored.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="display">Fixtures</h2>
+    <section class="round"><h3>Round 1</h3><ul><li class="fixture">
+      <span class="side home"><span class="name">Dây Chằng FC</span><img class="logo" src="assets/logos/cmxlp83x80000e8kl1dmrk2mp-205d7f2d0a63.jpg" alt="" style="width:28px;height:28px" loading="lazy"></span>
+      <span class="score">2<i>–</i>2</span>
+      <span class="side away"><img class="logo" src="assets/logos/cmxlp83zy0001e8kl74ma69lb-4d112f90994b.jpg" alt="" style="width:28px;height:28px" loading="lazy"><span class="name">HKT FC</span></span>
+      <span class="tag">FT</span>
+    </li><li class="fixture">
+      <span class="side home"><span class="name">High Ego FC</span><img class="logo" src="assets/logos/cmxlpbgjd000ge8klmom1qchu-1c9ee5ffcbfe.jpg" alt="" style="width:28px;height:28px" loading="lazy"></span>
+      <span class="vs">vs</span>
+      <span class="side away"><img class="logo" src="assets/logos/cmxlpbgkx000ie8klednymg97-2d6debfe0599.jpg" alt="" style="width:28px;height:28px" loading="lazy"><span class="name">Index 0 FC</span></span>
+      <span class="tag empty"></span>
+    </li></ul></section><section class="round"><h3>Round 2</h3><ul><li class="fixture">
+      <span class="side home"><span class="name">High Ego FC</span><img class="logo" src="assets/logos/cmxlpbgjd000ge8klmom1qchu-1c9ee5ffcbfe.jpg" alt="" style="width:28px;height:28px" loading="lazy"></span>
+      <span class="vs">vs</span>
+      <span class="side away"><img class="logo" src="assets/logos/cmxlp83x80000e8kl1dmrk2mp-205d7f2d0a63.jpg" alt="" style="width:28px;height:28px" loading="lazy"><span class="name">Dây Chằng FC</span></span>
+      <span class="tag empty"></span>
+    </li><li class="fixture">
+      <span class="side home"><span class="name">HKT FC</span><img class="logo" src="assets/logos/cmxlp83zy0001e8kl74ma69lb-4d112f90994b.jpg" alt="" style="width:28px;height:28px" loading="lazy"></span>
+      <span class="vs">vs</span>
+      <span class="side away"><img class="logo" src="assets/logos/cmxlpbgkx000ie8klednymg97-2d6debfe0599.jpg" alt="" style="width:28px;height:28px" loading="lazy"><span class="name">Index 0 FC</span></span>
+      <span class="tag empty"></span>
+    </li></ul></section><section class="round"><h3>Round 3</h3><ul><li class="fixture">
+      <span class="side home"><span class="name">Dây Chằng FC</span><img class="logo" src="assets/logos/cmxlp83x80000e8kl1dmrk2mp-205d7f2d0a63.jpg" alt="" style="width:28px;height:28px" loading="lazy"></span>
+      <span class="vs">vs</span>
+      <span class="side away"><img class="logo" src="assets/logos/cmxlp83zy0001e8kl74ma69lb-4d112f90994b.jpg" alt="" style="width:28px;height:28px" loading="lazy"><span class="name">HKT FC</span></span>
+      <span class="tag empty"></span>
+    </li><li class="fixture">
+      <span class="side home"><span class="name">Index 0 FC</span><img class="logo" src="assets/logos/cmxlpbgkx000ie8klednymg97-2d6debfe0599.jpg" alt="" style="width:28px;height:28px" loading="lazy"></span>
+      <span class="vs">vs</span>
+      <span class="side away"><img class="logo" src="assets/logos/cmxlpbgjd000ge8klmom1qchu-1c9ee5ffcbfe.jpg" alt="" style="width:28px;height:28px" loading="lazy"><span class="name">High Ego FC</span></span>
+      <span class="tag empty"></span>
+    </li></ul></section>
+  </section>
+
+  <section class="card">
+    <h2 class="display">Statistics</h2>
+    <div class="boards"><div class="board"><h3>Top scorers</h3><ol><li><img class="logo" src="assets/logos/cmxlp83x80000e8kl1dmrk2mp-205d7f2d0a63.jpg" alt="" style="width:22px;height:22px" loading="lazy"><span class="name">Thiên<small>DCFC</small></span><b title="Goals">2</b></li><li><img class="logo" src="assets/logos/cmxlp83zy0001e8kl74ma69lb-4d112f90994b.jpg" alt="" style="width:22px;height:22px" loading="lazy"><span class="name">Nguyễn Hoàng Huy<small>HKT</small></span><b title="Goals">1</b></li><li><img class="logo" src="assets/logos/cmxlp83zy0001e8kl74ma69lb-4d112f90994b.jpg" alt="" style="width:22px;height:22px" loading="lazy"><span class="name">Nguyễn Nhật Khánh<small>HKT</small></span><b title="Goals">1</b></li></ol></div><div class="board"><h3>Assists</h3><ol><li><img class="logo" src="assets/logos/cmxlp83zy0001e8kl74ma69lb-4d112f90994b.jpg" alt="" style="width:22px;height:22px" loading="lazy"><span class="name">Khang<small>HKT</small></span><b title="Assists">1</b></li><li><img class="logo" src="assets/logos/cmxlp83x80000e8kl1dmrk2mp-205d7f2d0a63.jpg" alt="" style="width:22px;height:22px" loading="lazy"><span class="name">Vũ Tiến An<small>DCFC</small></span><b title="Assists">1</b></li></ol></div></div>
+  </section>
+
+  <footer>Updated 15 Dec 2026, 21:21</footer>
+</main>
+</body>
+</html>
