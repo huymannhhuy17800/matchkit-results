@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fpublic\u002F[tournamentId]","\u002Fpublic\u002F[tournamentId]\u002Fmatch\u002F[matchId]","\u002Fpublic\u002F[tournamentId]\u002Fposter","\u002Fpublic\u002F[tournamentId]\u002Fvideo"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

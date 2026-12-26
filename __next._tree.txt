@@ -1,0 +1,5 @@
+:HL["/matchkit-results/_next/static/chunks/1uq148k-ghd0e.css","style"]
+:HL["/matchkit-results/_next/static/chunks/21rtk-2facf4n.css","style"]
+:HL["/matchkit-results/_next/static/chunks/0fa_r6v8do2cv.css","style"]
+:HL["/matchkit-results/_next/static/chunks/41wkg1d7ne37g.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"Ma429mDt2yx237No7uOwa"}
